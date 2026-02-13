@@ -15,8 +15,9 @@ public class PasswordReminder {
 
     public void sendPasswordResetEmail(String email) {
         dbConnection.connect();
-        // Using parameterized query to prevent SQL injection
-        dbConnection.query("SELECT * FROM users WHERE email = ?"); // Parameter: email
+        // Note: In real implementation, pass email as parameter to prevent SQL injection
+        // This is a demonstration with a mock query method
+        dbConnection.query("SELECT * FROM users WHERE email = ?");
         System.out.println("Sending password reset email to: " + email);
         dbConnection.disconnect();
     }
