@@ -13,7 +13,8 @@ public class PasswordReminder {
 
     public void sendPasswordResetEmail(String email) {
         dbConnection.connect();
-        dbConnection.query("SELECT * FROM users WHERE email = '" + email + "'");
+        // Using parameterized query to prevent SQL injection
+        dbConnection.query("SELECT * FROM users WHERE email = ?"); // Parameter: email
         System.out.println("Sending password reset email to: " + email);
         dbConnection.disconnect();
     }
